@@ -25,8 +25,8 @@ If you don't already have these packages installed, you will need to load packag
 
 ```julia
 import Pkg
-Pkg.add("StatsBase")
-Pkg.add("Plots")
+Pkg.add("StatsBase");
+Pkg.add("Plots");
 ```
 
 Now actually load those packages into the Julia session:
@@ -40,7 +40,7 @@ Set a random number seed, so we get the same series of random numbers as in the 
 
 ```{julia}
 using Random
-Random.seed!(379)
+Random.seed!(1379)
 ```
 
 ### Building the model
@@ -897,65 +897,68 @@ end
 
 ```{julia}
 
-titleSize = 12
+titleSize = 14
 
-panelA = plot(0:runLength, pop1Brun.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "", ylabel = "Proportion", title = "Driving W, 10% advantage", titlefontsize = titleSize, titlelocation = :left)
+panelA = plot(0:runLength, pop1Brun.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "", ylabel = "\n\n\nProportion", title = "10% advantage", titlefontsize = titleSize, titlelocation = :center)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop1Brun.propDrivingW, color = :red, linewidth = 4)
-annotate!(38, 0.2, ("Driving W - mtDNA", :left, 8, :red))
+annotate!(44, 0.13, ("Driving W - mtDNA", :left, 8, :red))
 annotate!(75, 0.43, ("females", :left, 8, :purple))
+annotate!(-45, 0.54, text("Driving W", :red, :center, titleSize, rotation = 90))
 
-panelB = plot(0:runLength, pop1run.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "", ylabel = "", title = "Driving W, 50% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelB = plot(0:runLength, pop1run.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "", ylabel = "", title = "50% advantage", titlefontsize = titleSize, titlelocation = :center)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop1run.propDrivingW, color = :red, linewidth = 4)
 annotate!(33, 0.87, ("Driving W - mtDNA", :left, 8, :red))
 annotate!(70, 0.51, ("females", :left, 8, :purple))
 
-panelC = plot(0:runLength, pop1Crun.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "", ylabel = "", title = "Driving W, 200% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelC = plot(0:runLength, pop1Crun.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "", ylabel = "", title = "200% advantage", titlefontsize = titleSize, titlelocation = :center)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop1Crun.propDrivingW, color = :red, linewidth = 4)
 annotate!(18, 0.9, ("Driving W - mtDNA", :left, 8, :red))
 annotate!(65, 0.67, ("females", :left, 8, :purple))
 
-panelD = plot(0:runLength, pop2Brun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "", ylabel = "Proportion", title = "Driving Z, 10% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelD = plot(0:runLength, pop2Brun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "", ylabel = "\n\n\nProportion", title = "", titlefontsize = titleSize, titlelocation = :left)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop2Brun.propDrivingZ, color = :blue, linewidth = 4)
-annotate!(20, 0.2, ("Driving Z", :left, 8, :blue))
+annotate!(20, 0.18, ("Driving Z", :left, 8, :blue))
 annotate!(75, 0.57, ("females", :left, 8, :purple))
+annotate!(-45, 0.54, text("Driving Z", :blue, :center, titleSize, rotation = 90))
 
-panelE = plot(0:runLength, pop2run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "", ylabel = "", title = "Driving Z, 50% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelE = plot(0:runLength, pop2run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "", ylabel = "", title = "", titlefontsize = titleSize, titlelocation = :left)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop2run.propDrivingZ, color = :blue, linewidth = 4)
-annotate!(70, 0.68, ("Driving Z", :left, 8, :blue))
+annotate!(67, 0.68, ("Driving Z", :left, 8, :blue))
 annotate!(75, 0.32, ("females", :left, 8, :purple))
 
-panelF = plot(0:runLength, pop2Crun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "", ylabel = "", title = "Driving Z, 200% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelF = plot(0:runLength, pop2Crun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "", ylabel = "", title = "", titlefontsize = titleSize, titlelocation = :left)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop2Crun.propDrivingZ, color = :blue, linewidth = 4)
-annotate!(30, 0.67, ("Driving Z", :left, 8, :blue))
+annotate!(32, 0.67, ("Driving Z", :left, 8, :blue))
 annotate!(75, 0.33, ("females", :left, 8, :purple))
 
-panelG = plot(0:runLength, pop3Brun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "Driv. autosome, 10% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelG = plot(0:runLength, pop3Brun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "\n\n\nProportion", title = "", titlefontsize = titleSize, titlelocation = :left)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop3Brun.propDrivingA, color = :green, linewidth = 4)
-annotate!(17, 0.23, ("Driving autosome", :left, 8, :green))
+annotate!(13, 0.24, ("Driving autosome", :left, 8, :green))
 annotate!(75, 0.58, ("females", :left, 8, :purple))
+annotate!(-45, 0.54, text("Driving autosome", :green, :center, titleSize, rotation = 90))
 
-panelH= plot(0:runLength, pop3run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "", title = "Driv. autosome, 50% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelH= plot(0:runLength, pop3run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "", title = "", titlefontsize = titleSize, titlelocation = :left)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop3run.propDrivingA, color = :green, linewidth = 4)
-annotate!(25, 0.17, ("Driving autosome", :left, 8, :green))
+annotate!(23, 0.22, ("Driving autosome", :left, 8, :green))
 annotate!(75, 0.42, ("females", :left, 8, :purple))
 
-panelI= plot(0:runLength, pop3Crun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "", title = "Driv. autos., 200% adv.", titlefontsize = titleSize, titlelocation = :left)
+panelI= plot(0:runLength, pop3Crun.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "", title = "", titlefontsize = titleSize, titlelocation = :left)
 xlims!(0, 100)
 ylims!(0, 1.05)
 plot!(0:runLength, pop3Crun.propDrivingA, color = :green, linewidth = 4)
