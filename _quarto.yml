@@ -9,7 +9,7 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
-  page-footer: "Copyright 2025, Darren Irwin" 
+  page-footer: "Copyright 2025-2026, Darren Irwin" 
 
 format:
   html:
@@ -17,3 +17,5 @@ format:
     css: styles.css
     toc: true
     link-external-newwindow: true
+
+engines: ['julia']

@@ -3,21 +3,27 @@ title: "Model of meiotic drive in ZW systems"
 author: "Darren Irwin"
 date: last-modified
 date-format: long
+engine: julia
+
 ---
 
-Here I will develop a model for simulating how meiotic drive affects diversity within a population and sweeps between populations. 
+Here I develop a model for simulating how meiotic drive affects diversity within a population and sweeps between populations. 
 
 The code blocks below are written in the Julia programming language. If you've never used Julia, you can learn more and easily install for free [here](https://julialang.org).
 
 [![](Julia_logo.jpg){width=15% fig-align=center}](https://julialang.org)
 
-This website is a Quarto project and each page is a Quarto notebook, which can run and display the results of Julia (or other) code blocks, along with text narration, and output in html, pdf, Word, etc.To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+This website is a Quarto project and each page is a Quarto notebook, which can run and display the results of Julia (or other) code blocks, along with text narration, and output in html, pdf, Word, etc. To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
 
 #### Citation
 
-The scripts, data, and figures shown in this website were used as the basis for the research article listed below, which should be cited as the source of information from this website:
+The scripts, data, and figures shown in this website were used as the basis for the research article listed below, which should be cited as the source of information from this website. There are three versions of this article:
 
-**Irwin, D. 2025. The driving W hypothesis for low within-population mitochondrial DNA diversity and between-population mitochondrial capture. BioRxiv. **
+**Irwin, D. 2025. The Driving W Hypothesis for low within-population mitochondrial DNA diversity and between-population mitochondrial capture. _bioRxiv_ 2025.05.31.656024v1. <https://www.biorxiv.org/content/10.1101/2025.05.31.656024v1> **
+
+**Irwin, D. 2026. The Driving W Hypothesis as an explanation for low within-population mitochondrial DNA diversity and between-population mitochondrial transfer. _bioRxiv_ 2026.05.31.656024v2. <https://www.biorxiv.org/content/10.1101/2026.05.31.656024v2> **
+
+**Irwin, D. 2026. The Driving W Hypothesis as an explanation for low within-population mitochondrial DNA diversity and between-population mitochondrial transfer. In review, _Molecular Ecology_. **
 
 ### Load required Julia packages
 
@@ -501,7 +507,6 @@ pop5Males = vcat(fill(maleTwoDriveSuppressorA, pop5numMaleTwoDriveSuppressorA),
 pop5 = Population(pop5Females, pop5Males)
 ```
 
-
 **pop6** has 5% driving W (the stronger one) and 5% drive-cancelling autosome.
 For simplicity in setting this up, 5% of both females and males will start with 2 copies of drive-cancelling autosome, and otherwise boring chromosomes.
 
@@ -525,6 +530,60 @@ pop6numMaleBoring = pop6SizeMale - pop6numMaleTwoDriveCancellerA
 pop6Males = vcat(fill(maleTwoDriveCancellerA, pop6numMaleTwoDriveCancellerA),
                 fill(maleBoring, pop6numMaleBoring))
 pop6 = Population(pop6Females, pop6Males)
+```
+
+**pop7** has 5% driving Z and 5% drive-suppressing autosome.
+For simplicity in setting this up, 5% of both females and males will start with 2 copies of drive-suppressing autosome, and otherwise boring chromosomes. Another 5% of females start with a driving Z, and otherwise boring chromosomes. Another 5% of males start with 2 copies of driving Z, and otherwise boring chromosomes.
+
+```{julia}
+pop7setPropDrivingZstrong = 0.05
+pop7setPropSuppressorA = 0.05
+pop7SizeFemale = 10_000
+pop7SizeMale = 10_000
+
+pop7numFemaleTwoDriveSuppressorA = Int(round(pop7setPropSuppressorA * pop7SizeFemale))
+pop7numFemaleDriveZstrong = Int(round(pop7setPropDrivingZstrong * pop7SizeFemale))
+pop7numFemaleBoring = pop7SizeFemale - pop7numFemaleTwoDriveSuppressorA - pop7numFemaleDriveZstrong
+
+pop7Females = vcat(fill(femaleTwoDriveSuppressorA, pop7numFemaleTwoDriveSuppressorA), 
+				fill(femaleDriveZstrong, pop7numFemaleDriveZstrong), 
+				fill(femaleBoring, pop7numFemaleBoring))
+
+pop7numMaleTwoDriveSuppressorA = Int(round(pop7setPropSuppressorA * pop7SizeMale))
+pop7numMaleTwoDriveZstrong = Int(round(pop7setPropDrivingZstrong * pop7SizeMale))
+pop7numMaleBoring = pop7SizeMale - pop7numMaleTwoDriveSuppressorA - 	pop7numMaleTwoDriveZstrong
+
+pop7Males = vcat(fill(maleTwoDriveSuppressorA, pop7numMaleTwoDriveSuppressorA),
+				fill(maleTwoDriveZstrong, pop7numMaleTwoDriveZstrong),
+				fill(maleBoring, pop7numMaleBoring))
+pop7 = Population(pop7Females, pop7Males)
+```
+
+**pop8** has 5% driving Z and 5% drive-negating autosome.
+For simplicity in setting this up, 5% of both females and males will start with 2 copies of drive-negating autosome, and otherwise boring chromosomes. Another 5% of females start with a driving Z, and otherwise boring chromosomes. Another 5% of males start with 2 copies of driving Z, and otherwise boring chromosomes.
+
+```{julia}
+pop8setPropDrivingZstrong = 0.05
+pop8setPropCancellerA = 0.05
+pop8SizeFemale = 10_000
+pop8SizeMale = 10_000
+
+pop8numFemaleTwoDriveCancellerA = Int(round(pop8setPropCancellerA * pop8SizeFemale))
+pop8numFemaleDriveZstrong = Int(round(pop8setPropDrivingZstrong * pop8SizeFemale))
+pop8numFemaleBoring = pop8SizeFemale - pop8numFemaleTwoDriveCancellerA - pop8numFemaleDriveZstrong
+
+pop8Females = vcat(fill(femaleTwoDriveCancellerA, pop8numFemaleTwoDriveCancellerA), 
+				fill(femaleDriveZstrong, pop8numFemaleDriveZstrong), 
+				fill(femaleBoring, pop8numFemaleBoring))
+
+pop8numMaleTwoDriveCancellerA = Int(round(pop8setPropCancellerA * pop8SizeMale))
+pop8numMaleTwoDriveZstrong = Int(round(pop8setPropDrivingZstrong * pop8SizeMale))
+pop8numMaleBoring = pop8SizeMale - pop8numMaleTwoDriveCancellerA - 	pop8numMaleTwoDriveZstrong
+
+pop8Males = vcat(fill(maleTwoDriveCancellerA, pop8numMaleTwoDriveCancellerA),
+				fill(maleTwoDriveZstrong, pop8numMaleTwoDriveZstrong),
+				fill(maleBoring, pop8numMaleBoring))
+pop8 = Population(pop8Females, pop8Males)
 ```
 
 #### Make a function for breeding for one generation
@@ -858,7 +917,7 @@ plot!(0:runLength, pop4run.propDrivingW, color = :red, label = "Driving W")
 plot!(0:runLength, pop4run.propDrivingZ, color = :blue, label = "Driving Z")
 ```
 
-#### Combine some of above for Fig. 2 of bioRxiv version of paper
+#### Combine some of above for Fig. 2 of the first bioRxiv version of paper
 
 ```{julia}
 Fig2A = plot(0:runLength, pop1run.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "Generations", ylabel = "Proportion", title = "A. Driving W", titlefontsize = 14, titlelocation = :left)
@@ -889,11 +948,11 @@ To save the figure, run the following (after changing the `false` to `true`):
 
 ```{julia}
 if false  # set to true to save plot
-	savefig(Figure2, "Figure2.svg")
+	savefig(Figure2_v1, "Figure2_v1.svg")
 end 
 ```
 
-#### Combine some of above for Fig. 2 of new version of paper
+#### Combine some of above for Fig. 2 of the second bioRxiv and Molecular Ecology versions of paper
 
 ```{julia}
 
@@ -982,7 +1041,7 @@ end
 
 #### Run some simulations with suppressors
 
-First, with a 50% autosomal suppressor (when homozygous, half that when heterozygous) of any drivers:
+First, with a W driver and 50% autosomal suppressor (when homozygous, half that when heterozygous):
 
 ```{julia}
 pop5run = runManyGens(pop5, 400, driveCost = 0.0)
@@ -993,7 +1052,7 @@ plot!(0:400, pop5run.propDrivingW, color = :red, label = "Driving W")
 plot!(0:400, pop5run.propSuppressingA, color = :grey, label = "Autosomal drive suppressor")
 ```
 
-Now with a full supressor when homozygous (i.e., a "canceller"):
+Now with a W driver and full suppressor when homozygous (i.e., a "canceller"):
 
 ```{julia}
 pop6run = runManyGens(pop6, 400, driveCost = 0.0)
@@ -1003,6 +1062,29 @@ ylims!(0, 1)
 plot!(0:400, pop6run.propDrivingW, color = :red, label = "Driving W")
 plot!(0:400, pop6run.propSuppressingA, color = :grey, label = "Autosomal drive canceller")
 ```
+
+First, with a Z driver and 50% autosomal suppressor (when homozygous, half that when heterozygous):
+
+```{julia}
+pop7run = runManyGens(pop7, 400, driveCost = 0.0)
+pop7plot = plot(0:400, pop7run.propFemale, color = :purple, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "Driving Z and Suppressor, Drive Strength = " * string(driveStrengthStrong))
+xlims!(0, 400)
+ylims!(0, 1.05)
+plot!(0:400, pop7run.propDrivingZ, color = :blue, label = "Driving Z")
+plot!(0:400, pop7run.propSuppressingA, color = :grey, label = "Autosomal drive suppressor")
+```
+
+Now with a Z driver and full suppressor when homozygous (i.e., a "canceller"):
+
+```{julia}
+pop8run = runManyGens(pop8, 400, driveCost = 0.0)
+pop8plot = plot(0:400, pop8run.propFemale, color = :purple, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "Driving Z and Canceller, Drive Strength = " * string(driveStrengthStrong))
+xlims!(0, 400)
+ylims!(0, 1.05)
+plot!(0:400, pop8run.propDrivingZ, color = :blue, label = "Driving Z")
+plot!(0:400, pop8run.propSuppressingA, color = :grey, label = "Autosomal drive canceller")
+```
+
 
 ### Build a deterministic version of the model
 
@@ -1282,19 +1364,21 @@ plot!(0:runLength, popInf5Run.propDrivingW, color = :red, label = "Driving W")
 plot!(0:runLength, popInf5Run.propDrivingZ, color = :blue, label = "Driving Z")
 ```
 
-#### Put some of the above together as Fig. 3 of the paper
+#### Put some of the above together as Fig. 3 of the _bioRxiv_ versions of the paper
 
 ```{julia}
 Fig3A = plot(0:runLength, popInf1Run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "A. Driving W", titlefontsize = 13, titlelocation = :left)
 xlims!(0,100)
 ylims!(0, 1.05)
 plot!(0:runLength, popInf1Run.propDrivingW, color = :red, linewidth = 4, linealpha = 0.75, label = "Driving W")
+annotate!(35, 0.88, ("Driving W", :left, 8, :red))
+annotate!(75, 0.68, ("females", :left, 8, :purple))
 
 Fig3B = plot(0:runLength, popInf2Run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "B. Driving Z", titlefontsize = 13, titlelocation = :left)
 xlims!(0,100)
 ylims!(0, 1.05)
 plot!(0:runLength, popInf2Run.propDrivingZ, color = :blue, linewidth = 4, linealpha = 0.75, label = "Driving Z")
-
+annotate!(75, 0.72, ("Driving Z", :left, 8, :blue))
 Fig3C = plot(0:runLength, popInf4Run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "C. Driving W & Z", titlefontsize = 13, titlelocation = :left)
 xlims!(0,100)
 ylims!(0, 1.05)
@@ -1332,13 +1416,426 @@ Figure3 = plot(Fig3A, Fig3B, Fig3C, Fig3D, Fig3E, Fig3F, layout=l, legend=false,
 To save the figure, run the following (after changing the `false` to `true`):
 
 ```{julia}
+if false  # set to true to save plot
+	savefig(Figure3_bioRxiv, "Figure3_bioRxiv.svg")
+end 
+```
+
+#### Produce Fig. 3 of the _Molecular Ecology_ version of the paper
+
+```{julia}
+using Plots.Measures
+l1 = @layout [a;b;c;d]
+Figure3New = plot(Fig3A, Fig3B, Fig3C, Fig3D, layout= l1, legend=false, left_margin = 10mm, size = (400, 800))
+```
+
+```{julia}
 if true  # set to true to save plot
-	savefig(Figure3, "Figure3.svg")
+	savefig(Figure3New, "Figure3.svg")
+end 
+```
+
+#### Make Fig. 5 of the _Molecular Ecology_ version of the paper
+
+```{julia}
+Fig5A = plot(0:400, pop5run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "A. Driving W; partial suppressor", titlefontsize = 13, titlelocation = :left)
+xlims!(0, 400)
+ylims!(0, 1.05)
+plot!(0:400, pop5run.propDrivingW, color = :red, linealpha = 0.75, linewidth = 4, label = "Driving W")
+plot!(0:400, pop5run.propSuppressingA, color = :grey, linealpha = 0.75, linewidth = 4, label = "Autosomal drive suppressor")
+annotate!(27, 0.92, ("Driving W", :left, 8, :red))
+annotate!(83, 0.3, ("Autosomal drive suppressor (partial)", :left, 8, :grey))
+annotate!(310, 0.58, ("females", :left, 8, :purple))
+
+Fig5B = plot(pop6run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "B. Driving W; complete suppressor", titlefontsize = 13, titlelocation = :left)
+xlims!(0, 400)
+ylims!(0, 1.05)
+plot!(0:400, pop6run.propDrivingW, color = :red, linealpha = 0.75, linewidth = 4, label = "Driving W")
+plot!(0:400, pop6run.propSuppressingA, color = :grey, linealpha = 0.75, linewidth = 4, label = "Autosomal drive negator")
+annotate!(25, 0.92, ("Driving W", :left, 8, :red))
+annotate!(57, 0.3, ("Autosomal drive suppressor (complete)", :left, 8, :grey))
+annotate!(310, 0.48, ("females", :left, 8, :purple))
+
+Fig5C = plot(0:400, pop7run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "C. Driving Z; partial suppressor", titlefontsize = 13, titlelocation = :left)
+xlims!(0, 400)
+ylims!(0, 1.05)
+plot!(0:400, pop7run.propDrivingZ, color = :blue, linealpha = 0.75, linewidth = 4, label = "Driving Z")
+plot!(0:400, pop7run.propSuppressingA, color = :grey, linealpha = 0.75, linewidth = 4, label = "Autosomal drive suppressor")
+annotate!(53, 0.92, ("Driving Z", :left, 8, :blue))
+annotate!(71, 0.15, ("Autosomal drive suppressor (partial)", :left, 8, :grey))
+annotate!(310, 0.33, ("females", :left, 8, :purple))
+
+Fig5D = plot(pop8run.propFemale, color = :purple, linewidth = 2, label = "Female", xlabel = "Generations", ylabel = "Proportion", title = "D. Driving Z; complete suppressor", titlefontsize = 13, titlelocation = :left)
+xlims!(0, 400)
+ylims!(0, 1.05)
+plot!(0:400, pop8run.propDrivingZ, color = :blue, linealpha = 0.75, linewidth = 4, label = "Driving Z")
+plot!(0:400, pop8run.propSuppressingA, color = :grey, linealpha = 0.75, linewidth = 4, label = "Autosomal drive negator")
+annotate!(55, 0.92, ("Driving Z", :left, 8, :blue))
+annotate!(59, 0.15, ("Autosomal drive suppressor (complete)", :left, 8, :grey))
+annotate!(310, 0.43, ("females", :left, 8, :purple))
+
+l5 = @layout [[a;b] [e;f]]
+Figure5 = plot(Fig5A, Fig5B, Fig5C, Fig5D, layout=l5, legend=false, size = (800, 800))
+```
+
+```{julia}
+if true  # set to true to save plot
+	savefig(Figure5, "Figure5.svg")
 end 
 ```
 
 
+### Build a version of the model that has mutation of drive strength  
 
+Because the population of Z is 3 times that of W, the number of mutations is expected to be 3 times higher. But the strength of selection (for equivalent transmission distortion in female meiosis) is 3 times lower (because in female meiosis 1/3 of time). So the idea is that the net rate of meiotic drive in W and Z will balance out over time, but at any one timepoint there can be a W or Z drive advantage.
+
+I want to create a model with mutation to test this idea, and to track the population frequencies of the different types of Z and W. So I need to build in 1) mutation in spindleAttraction, 2) a way to keep track of arbitrary numbers of kinds of each chromosome type, and 3) a way to graph the frequencies of the types over time (along with sex ratio).
+
+My plan was to keep Chrom as a non-mutable struct, and when mutation happens a new Chrom is created. However I decided to add a name field to Chrom, to keep track of the different versions introduced through mutation. So I am creating a ChromNamed struct:
+
+```{julia}
+struct ChromNamed
+	kind
+	name
+	spindleAttraction
+	fitnessLoss
+	suppressStrength
+end
+```
+
+Create the starting W and Z chromosomes:
+
+```{julia}
+startingW = ChromNamed("W", "startingW", 1.0, 0.0, 0.0)
+startingZ = ChromNamed("Z", "startingZ", 1.0, 0.0, 0.0)
+startingAutosome1 = ChromNamed("1", "starting1", 1.0, 0.0, 0.0)
+startingFemale = Indiv(startingW, startingZ, boringAutosome1, boringAutosome1)
+startingMale = Indiv(startingZ, startingZ, boringAutosome1, boringAutosome1)
+```
+
+Create a starting population:
+
+```{julia}
+mutPop1SizeFemale = 1000
+mutPop1SizeMale = 1000
+mutPop1Females = fill(startingFemale, mutPop1SizeFemale)
+mutPop1Males = fill(startingMale, mutPop1SizeMale)
+mutPop1 = Population(mutPop1Females, mutPop1Males)
+```
+
+Make a function for mutating a chromosome to have different _spindleAttraction_:
+
+```{julia}
+function mutateDriveStrength(chromosome, mutationAmount, mutationAmountKind, newName)
+	if mutationAmountKind == "proportion"
+		new_spindleAttraction = chromosome.spindleAttraction * (1.0 + mutationAmount)
+	elseif mutationAmountKind == "additive"
+		new_spindleAttraction = chromosome.spindleAttraction + mutationAmount
+	else 
+		println("mutationAmountKind should be either 'proportion' or 'additive'")
+	end
+	return ChromNamed(chromosome.kind, 
+					  newName, 
+					  new_spindleAttraction, 
+					  chromosome.fitnessLoss,
+					  chromosome.suppressStrength) 
+end
+```
+
+Test the function above:
+
+```{julia}
+mutateDriveStrength(startingW, 0.1, "proportion", "testA")
+```
+
+The mutation step will be right after the offspring population is produced. I will build a function to go through all the offspring and check for mutation of each:
+
+```{julia}
+function mutatePopDriveStrengths!(population, mutationProb; mutationAmount = 0.1, mutationAmountKind = "proportion", startingNewName = "mutant")
+	numWmutations = 0
+	numZmutations = 0
+	for i in eachindex(population.popFemales) # cycle through females
+		# check for W mutation
+		if rand() <= mutationProb  # mutation in sexChromFromEgg (i.e., W chrom)
+			#println("female individual $i had a mutation in SexChromFromEgg")
+			newSexChromFromEgg = mutateDriveStrength(population.popFemales[i].sexChromFromEgg, mutationAmount, mutationAmountKind, startingNewName)
+			population.popFemales[i] = Indiv(newSexChromFromEgg, 
+										population.popFemales[i].sexChromFromSperm,
+										population.popFemales[i].autosome1FromEgg,
+										population.popFemales[i].autosome1FromSperm)
+			numWmutations += 1
+		end
+		if rand() <= mutationProb  # mutations in sexChromFromSperm (i.e., Z chrom)
+			#println("female individual $i had a mutation in SexChromFromSperm")
+			newSexChromFromSperm = mutateDriveStrength(population.popFemales[i].sexChromFromSperm, mutationAmount, mutationAmountKind, startingNewName)
+			population.popFemales[i] = 	
+									Indiv(population.popFemales[i].sexChromFromEgg, 
+										newSexChromFromSperm,
+										population.popFemales[i].autosome1FromEgg,
+										population.popFemales[i].autosome1FromSperm)
+			numZmutations += 1
+		end	
+	end
+	for i in eachindex(population.popMales) # cycle through males (Z chroms)
+		if rand() <= mutationProb  # mutations in sexChromFromEgg (Z chrom)
+			#println("male individual $i had a mutation in SexChromFromEgg")
+			newSexChromFromEgg = mutateDriveStrength(population.popMales[i].sexChromFromEgg, mutationAmount, mutationAmountKind, startingNewName)
+			population.popMales[i] = Indiv(newSexChromFromEgg, 
+										population.popMales[i].sexChromFromSperm,
+										population.popMales[i].autosome1FromEgg,
+										population.popMales[i].autosome1FromSperm)
+			numZmutations += 1
+		end
+		if rand() <= mutationProb  # mutations in sexChromFromSperm (Z chrom)
+			#println("male individual $i had a mutation in SexChromFromSperm")
+			newSexChromFromSperm = mutateDriveStrength(population.popMales[i].sexChromFromSperm, mutationAmount, mutationAmountKind, startingNewName)
+			population.popMales[i] = 	
+									Indiv(population.popMales[i].sexChromFromEgg, 
+										newSexChromFromSperm,
+										population.popMales[i].autosome1FromEgg,
+										population.popMales[i].autosome1FromSperm)
+			numZmutations += 1
+		end	
+	end
+	return numWmutations, numZmutations
+end
+```
+
+Now I want to keep track of and graph multiple sweeps. To record the types, I will make a matrix with each column representing the frequency of a type of driver, and each row representing the time step.
+
+```{julia}
+function getPropKindsOfW(population::Population, kindsOfW)
+	# make vector to store values of spindleAttraction for all W 
+	spindleAttractionValues = []
+	for i in population.popFemales # all females have a W, making next line OK
+		push!(spindleAttractionValues, i.sexChromFromEgg.spindleAttraction)	
+	end
+	# check if there are some spindleAttractionValues that are not yet in the table
+	if !(maximum(spindleAttractionValues) < maximum(kindsOfW) || 
+				maximum(spindleAttractionValues) ≈ maximum(kindsOfW))  
+		# get the higher values that aren't yet in the kindsOfW table
+		uniqueValues = unique(spindleAttractionValues)
+		valuesToAdd = uniqueValues[.!(uniqueValues .< maximum(kindsOfW) .||
+									uniqueValues .≈ maximum(kindsOfW))] 
+		kindsOfW = vcat(kindsOfW, sort(valuesToAdd))
+	end
+	# count the number of W chromosomes of each spindleAttractionValue 
+	counts = fill(-1, length(kindsOfW))
+	for i in eachindex(kindsOfW)
+		counts[i] = count(spindleAttractionValues .≈ kindsOfW[i])
+	end
+	# calculate proportions
+	if sum(counts) != length(spindleAttractionValues)
+		println("WARNING: there appear to be spindleAttractionValues that are not being counted in the table")
+	end
+	proportions = counts ./ length(spindleAttractionValues)
+	return proportions, kindsOfW
+end
+```
+
+```{julia}
+function getPropKindsOfZ(population::Population, kindsOfZ)
+	# make vector to store values of spindleAttraction for all Z 
+	spindleAttractionValues = []
+	for i in population.popFemales # females have one Z, from sperm
+		push!(spindleAttractionValues, i.sexChromFromSperm.spindleAttraction)	
+	end
+	for i in population.popMales # all males have two Z, from egg and sperm
+		push!(spindleAttractionValues, i.sexChromFromEgg.spindleAttraction)
+		push!(spindleAttractionValues, i.sexChromFromSperm.spindleAttraction)
+	end
+	# check if there ar some spindleAttractionValues that are not yet in the table
+	if !(maximum(spindleAttractionValues) < maximum(kindsOfZ) || 
+				maximum(spindleAttractionValues) ≈ maximum(kindsOfZ))  
+		# get the higher values that aren't yet in the kindsOfZ table
+		uniqueValues = unique(spindleAttractionValues)
+		valuesToAdd = uniqueValues[.!(uniqueValues .< maximum(kindsOfZ) .||
+									uniqueValues .≈ maximum(kindsOfZ))] 
+		kindsOfZ = vcat(kindsOfZ, sort(valuesToAdd))
+	end
+	# count the number of Z chromosomes of each spindleAttractionValue 
+	counts = fill(-1, length(kindsOfZ))
+	for i in eachindex(kindsOfZ)
+		counts[i] = count(spindleAttractionValues .≈ kindsOfZ[i])
+	end
+	# calculate proportions
+	if sum(counts) != length(spindleAttractionValues)
+		println("WARNING: there appear to be spindleAttractionValues that are not being counted in the table")
+	end
+	proportions = counts ./ length(spindleAttractionValues)
+	return proportions, kindsOfZ
+end
+```
+
+Now make a modified version of the runManyGens() function from above, to work with mutation:
+
+```{julia}
+function runManyGensWithMutation(population::Population; gens::Int = 10, k = length(population.popFemales) + length(population.popMales), driveCost = 0, mutationProb = 0.001, mutationAmount = 0.1)
+	# The above sets k (the number of offspring in each generation) as the starting population size
+	propFemale = fill(-0.9999, gens+1)  # start with obviously wrong values
+	propDrivingZ = fill(-0.9999, gens+1) # this groups all Z drivers together
+	propDrivingW = fill(-0.9999, gens+1) # this groups all W drivers together
+	propKindsOfZ = fill(-0.9999, gens+1, 1) # this will grow, with columns added for new Z types
+	propDrivingA = fill(-0.9999, gens+1)
+	propSuppressingA = fill(-0.9999, gens+1)
+	# record proportions in starting population (generation 0; index 1)
+	propFemale[1] = length(population.popFemales) / 
+						(length(population.popFemales) + length(population.popMales))
+	propDrivingW[1] = getPropDrivingW(population)
+	propDrivingZ[1] = getPropDrivingZ(population)
+	propDrivingA[1] = getPropDrivingA(population)
+	propSuppressingA[1] = getPropSuppressingA(population)
+	# add starting proportions of W kinds to table
+	kindsOfW = [1.0]  # Vector of initial value(s) of spindleAttraction
+	startingPropKindsOfW, kindsOfW = getPropKindsOfW(population::Population, kindsOfW)
+	propKindsOfW = fill(-0.9999, gens+1, length(startingPropKindsOfW)) # this will grow, with columns added for new W types
+	propKindsOfW[1,:] = startingPropKindsOfW
+	# add starting proportions of Z kinds to table
+	kindsOfZ = [1.0] # Vector of initial value(s) of spindleAttraction
+	startingPropKindsOfZ, kindsOfZ = getPropKindsOfZ(population::Population, kindsOfZ)
+	propKindsOfZ = fill(-0.9999, gens+1, length(startingPropKindsOfZ)) # this will grow, with columns added for new Z types
+	propKindsOfZ[1,:] = startingPropKindsOfZ
+	totalCountWmutations, totalCountZmutations = 0, 0
+	for i in 1:gens
+		# produce offspring
+		offspringPopulation = breedOneGeneration(population; k)
+		# allow mutation of sex chromosome spindleAttraction values
+		numWmutations, numZmutations = mutatePopDriveStrengths!(offspringPopulation, mutationProb; mutationAmount = mutationAmount)
+		totalCountWmutations += numWmutations
+		totalCountZmutations += numZmutations
+		# determine survival to adulthood
+		population = surviveToAdulthood(offspringPopulation; driveCost = driveCost)
+		# record proportions in the offspring adult generation
+		propFemale[i+1] = length(population.popFemales) / 
+						(length(population.popFemales) + length(population.popMales))
+		propDrivingW[i+1] = getPropDrivingW(population)
+		propDrivingZ[i+1] = getPropDrivingZ(population)
+		propDrivingA[i+1] = getPropDrivingA(population)
+		propSuppressingA[i+1] = getPropSuppressingA(population)
+		# update records of W kinds and proportions in adult generation
+		thisGenPropKindsOfW, kindsOfW = getPropKindsOfW(population::Population, kindsOfW)
+		numNewColsNeeded = length(thisGenPropKindsOfW) > size(propKindsOfW, 2)
+		if numNewColsNeeded > 0  # then add column(s):
+			colsToAdd = vcat(fill(0.0, i, numNewColsNeeded), 
+							 fill(-0.9999, gens+1-i, numNewColsNeeded))
+			propKindsOfW = hcat(propKindsOfW, colsToAdd) 
+		end
+		propKindsOfW[i+1, :] = thisGenPropKindsOfW
+		# update records of Z kinds and proportions in adult generation
+		thisGenPropKindsOfZ, kindsOfZ = getPropKindsOfZ(population::Population, kindsOfZ)
+		numNewColsNeeded = length(thisGenPropKindsOfZ) > size(propKindsOfZ, 2)
+		if numNewColsNeeded > 0  # then add column(s):
+			colsToAdd = vcat(fill(0.0, i, numNewColsNeeded), 
+							 fill(-0.9999, gens+1-i, numNewColsNeeded))
+			propKindsOfZ = hcat(propKindsOfZ, colsToAdd) 
+		end
+		propKindsOfZ[i+1, :] = thisGenPropKindsOfZ
+	end
+	return (propFemale = propFemale, 
+			propDrivingW = propDrivingW,
+			propKindsOfW = propKindsOfW,
+			kindsOfW = kindsOfW,
+			totalCountWmutations = totalCountWmutations,
+			propDrivingZ = propDrivingZ,
+			propKindsOfZ = propKindsOfZ,
+			kindsOfZ = kindsOfZ,
+			totalCountZmutations = totalCountZmutations,
+			propDrivingA = propDrivingA, 
+			propSuppressingA = propSuppressingA, 
+			population = population)
+end
+```
+
+Now run a simulation with mutation:
+
+```{julia}
+Random.seed!(379)   # use 379
+mutPop1run = runManyGensWithMutation(mutPop1; gens = 1000, mutationProb = 0.0001, mutationAmount = 0.2)
+```
+
+Show the increase in W drive strength over time:
+
+```{julia}
+FigMutKindsPop1 = plot([], [], color = :purple, linewidth = 2, label = "Females", xlabel = "Generations", ylabel = "Proportion", title = "Multiple W Drive mutations", titlefontsize = 14, titlelocation = :left, tick_direction=:out, legend=:outerright)
+# if wanting it to show the number of mutations, put ($(mutPop1run.totalCountWmutations) total) into the title string above
+xlims!(0, 1.025*(length(mutPop1run.propFemale)-1))
+ylims!(0, 1.05)
+colorsForW = palette([:gray90, :red], length(mutPop1run.kindsOfW))
+# convert proportions to cumulative, starting with more recent as having lower cumulative proportion (so they are low on graph)
+cumulativePropKindsofW = similar(mutPop1run.propKindsOfW)
+for i in axes(cumulativePropKindsofW, 1), j in axes(cumulativePropKindsofW, 2)
+	cumulativePropKindsofW[i,j] = sum(mutPop1run.propKindsOfW[i, j:end])
+end
+# for each kind of W, plot the proportion
+for i in eachindex(mutPop1run.kindsOfW) 
+	# to avoid plotting a bunch of zeros for mutations that haven't occurred:
+	selection = cumulativePropKindsofW[:,i] .≉ 0.0 
+	plot!((0:(size(cumulativePropKindsofW,1)-1))[selection], zeros(axes(cumulativePropKindsofW,1))[selection], fillrange = cumulativePropKindsofW[selection,i], color = colorsForW[i], linewidth = 1, label = "Driving W ($(round(mutPop1run.kindsOfW[i], digits = 2)))")
+end
+FigMutKindsPop1
+```
+
+Show the increase in Z drive strength over time:
+
+```{julia}
+FigMutKindsPop1_Z = plot([], [], color = :purple, linewidth = 2, label = "Females", xlabel = "Generations", ylabel = "Proportion", title = "Multiple Z Drive mutations", titlefontsize = 14, titlelocation = :left, tick_direction=:out, legend=:outerright)
+# if wanting it to show the number of mutations, put ($(mutPop1run.totalCountZmutations) total) into the title string above
+xlims!(0, 1.025*(length(mutPop1run.propFemale)-1))
+ylims!(0, 1.05)
+colorsForZ = palette([:gray90, :blue], length(mutPop1run.kindsOfZ))
+# convert proportions to cumulative, starting with more recent as having lower cumulative proportion (so they are low on graph)
+cumulativePropKindsofZ = similar(mutPop1run.propKindsOfZ)
+for i in axes(cumulativePropKindsofZ, 1), j in axes(cumulativePropKindsofZ, 2)
+	cumulativePropKindsofZ[i,j] = sum(mutPop1run.propKindsOfZ[i, j:end])
+end
+# for each kind of Z, plot the proportion
+for i in eachindex(mutPop1run.kindsOfZ) 
+	# to avoid plotting a bunch of zeros for mutations that haven't occurred:
+	local selection = cumulativePropKindsofZ[:,i] .≉ 0.0 
+	plot!((0:(size(cumulativePropKindsofZ,1)-1))[selection], zeros(axes(cumulativePropKindsofZ,1))[selection], fillrange = cumulativePropKindsofZ[selection,i], color = colorsForZ[i], linewidth = 1, label = "Driving Z ($(round(mutPop1run.kindsOfZ[i], digits = 2)))")
+end
+FigMutKindsPop1_Z
+```
+
+Get number of W and Z mutations that occurred in the simulation:
+
+```{julia}
+println("There were $(mutPop1run.totalCountWmutations) W mutations and $(mutPop1run.totalCountZmutations) Z mutations in this simulation.")
+```
+
+Show proportion of females over time:
+
+```{julia}
+femalePropPlot = plot(0:(length(mutPop1run.propFemale)-1), mutPop1run.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "Generations", ylabel = "Proportion", title = "Proportion female", titlefontsize = 14, titlelocation = :left, tick_direction=:out, legend=:outerright)
+xlims!(0, 1.025*(length(mutPop1run.propFemale)-1))
+ylims!(0, 1.05)
+```
+
+Assemble the above as Fig. 4 of the _Molecular Ecology_ version of the paper:
+
+```{julia}
+Fig4 = plot(FigMutKindsPop1, FigMutKindsPop1_Z, femalePropPlot; layout = (3, 1), legend=false, size = (600, 600))
+```
+
+```{julia}
+if true  # set to true to save plot
+	savefig(Fig4, "Figure4.svg")
+end 
+```
+
+A graph that shows the spread of the first mutation of W and Z, and the proportion of females over time:
+
+```{julia}
+FigMutPop1 = plot(0:(length(mutPop1run.propFemale)-1), mutPop1run.propFemale, color = :purple, linewidth = 2, label = "Females", xlabel = "Generations", ylabel = "Proportion", title = "with new mutation", titlefontsize = 14, titlelocation = :left)
+#xlims!(0, 100)
+ylims!(0, 1.05)
+plot!(0:(length(mutPop1run.propDrivingW)-1), mutPop1run.propDrivingW, color = :red, linewidth = 4, label = "Driving W")
+#annotate!(35, 0.85, ("Driving W", :left, 8, :red))
+#annotate!(80, 0.5, ("females", :left, 8, :purple))
+plot!(0:(length(mutPop1run.propDrivingZ)-1), mutPop1run.propDrivingZ, color = :blue, linewidth = 4, label = "Driving Z")
+#annotate!(70, 0.67, ("Driving Z", :left, 8, :blue))
+#annotate!(80, 0.3, ("females", :left, 8, :purple))
+```
 
 ----------------------
 
